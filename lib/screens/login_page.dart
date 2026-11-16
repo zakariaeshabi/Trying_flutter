@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../utils/validators.dart';
-
+import 'home_page.dart';
 import 'register_page.dart';
 
 class LoginPage extends StatefulWidget {
@@ -22,20 +22,16 @@ class _LoginPageState extends State<LoginPage> {
   void _submit() {
     FocusScope.of(context).unfocus();
 
-    final messenger = ScaffoldMessenger.of(context);
-    messenger.hideCurrentSnackBar();
+    ScaffoldMessenger.of(context).hideCurrentSnackBar();
 
     if (!_formKey.currentState!.validate()) {
       return;
     }
 
-    final email = _emailController.text.trim();
-
-    messenger.showSnackBar(
-      SnackBar(
-        content: Text(
-          '$email : saisie valide (test local, sans connexion)',
-        ),
+    // Navigation locale après validation du formulaire.
+    Navigator.of(context).pushReplacement(
+      MaterialPageRoute<void>(
+        builder: (_) => const HomePage(),
       ),
     );
   }
@@ -60,19 +56,24 @@ class _LoginPageState extends State<LoginPage> {
           padding: const EdgeInsets.all(16),
           child: Center(
             child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 420),
+              constraints: const BoxConstraints(
+                maxWidth: 420,
+              ),
               child: Form(
                 key: _formKey,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     const SizedBox(height: 20),
+
                     Icon(
                       Icons.school_outlined,
                       size: 64,
                       color: colors.primary,
                     ),
+
                     const SizedBox(height: 16),
+
                     Text(
                       'Bienvenue sur EMSI Connect',
                       textAlign: TextAlign.center,
@@ -84,13 +85,18 @@ class _LoginPageState extends State<LoginPage> {
                             fontWeight: FontWeight.bold,
                           ),
                     ),
+
                     const SizedBox(height: 8),
+
                     const Text(
-                      'Vérifiez votre saisie. '
-                      'Ce formulaire ne réalise aucune connexion.',
+                      'Saisissez vos informations pour accéder '
+                      'aux services étudiants.\n'
+                      'Démonstration locale sans authentification réelle.',
                       textAlign: TextAlign.center,
                     ),
+
                     const SizedBox(height: 28),
+
                     TextFormField(
                       controller: _emailController,
                       keyboardType: TextInputType.emailAddress,
@@ -99,11 +105,15 @@ class _LoginPageState extends State<LoginPage> {
                       decoration: const InputDecoration(
                         labelText: 'Adresse email',
                         hintText: 'exemple@emsi.ma',
-                        prefixIcon: Icon(Icons.email_outlined),
+                        prefixIcon: Icon(
+                          Icons.email_outlined,
+                        ),
                       ),
                       validator: Validators.email,
                     ),
+
                     const SizedBox(height: 16),
+
                     TextFormField(
                       controller: _passwordController,
                       obscureText: !_showPassword,
@@ -113,7 +123,9 @@ class _LoginPageState extends State<LoginPage> {
                       onFieldSubmitted: (_) => _submit(),
                       decoration: InputDecoration(
                         labelText: 'Mot de passe',
-                        prefixIcon: const Icon(Icons.lock_outline),
+                        prefixIcon: const Icon(
+                          Icons.lock_outline,
+                        ),
                         suffixIcon: IconButton(
                           tooltip: _showPassword
                               ? 'Masquer le mot de passe'
@@ -132,35 +144,42 @@ class _LoginPageState extends State<LoginPage> {
                       ),
                       validator: Validators.password,
                     ),
+
                     const SizedBox(height: 24),
+
                     ElevatedButton(
-  onPressed: _submit,
-  child: const Text('Vérifier la saisie'),
-),
+                      onPressed: _submit,
+                      child: const Text('Se connecter'),
+                    ),
 
-const SizedBox(height: 12),
+                    const SizedBox(height: 12),
 
-TextButton(
-  onPressed: () {
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (context) => const RegisterPage(),
-      ),
-    );
-  },
-  child: const Text(
-    'Pas encore de compte ? S’inscrire',
-    textAlign: TextAlign.center,
-  ),
-),
+                    TextButton(
+                      onPressed: () {
+                        Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) => const RegisterPage(),
+                          ),
+                        );
+                      },
+                      child: const Text(
+                        'Pas encore de compte ? S’inscrire',
+                        textAlign: TextAlign.center,
+                      ),
+                    ),
+
                     const SizedBox(height: 16),
+
                     Text(
-                      'Démonstration locale : aucun compte authentifié.',
+                      'Exercice pédagogique : les champs sont '
+                      'vérifiés localement uniquement.',
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         color: colors.onSurfaceVariant,
                       ),
                     ),
+
+                    const SizedBox(height: 20),
                   ],
                 ),
               ),

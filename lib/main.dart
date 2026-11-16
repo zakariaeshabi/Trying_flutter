@@ -1,3 +1,5 @@
+import 'screens/home_page.dart';
+
 import 'package:flutter/material.dart';
 
 import 'screens/register_page.dart';
@@ -65,7 +67,9 @@ class _MyAppState extends State<MyApp> {
       theme: _buildTheme(Brightness.light),
       darkTheme: _buildTheme(Brightness.dark),
       themeMode: _darkMode ? ThemeMode.dark : ThemeMode.light,
-      home: const RegisterPage(),
+      //home: const RegisterPage(),
+      
+      home: const HomePage(),
 
       // Commande de thème commune à tous les écrans.
       builder: (context, child) {
